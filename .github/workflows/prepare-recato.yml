@@ -5,7 +5,8 @@ on:
   push:
     paths:
       - "*.zip"
-      - ".github/workflows/prepare-recato.yml"\n      - "script.js"
+      - ".github/workflows/prepare-recato.yml"
+      - "script.js"
 
 permissions:
   contents: write
@@ -36,31 +37,35 @@ jobs:
 
           image_exts = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
           files = []
-          for archive in sorted(root.glob("*.zip")):
-              try:
-                  with ZipFile(archive) as z:
-                      for item in z.infolist():
-                          p = Path(item.filename)
-                          if item.is_dir() or "__MACOSX" in p.parts or p.suffix.lower() not in image_exts:
-                              continue
-                          try:
-                              raw = z.read(item)
-                              im = Image.open(io.BytesIO(raw))
-                              im = ImageOps.exif_transpose(im)
-                              if im.mode not in ("RGB", "RGBA"):
-                                  im = im.convert("RGB")
-                              name = f"{archive.stem.replace(' ', '-')}--{p.stem.replace(' ', '-')}.webp"
-                              target = out / name
-                              im.save(target, "WEBP", quality=84, method=6)
-                              files.append(name)
-                          except Exception as e:
-                              print(f"Skipped {archive.name}:{item.filename}: {e}")
-              except Exception as e:
-                  print(f"Could not read {archive.name}: {e}")
+          # The numbered ZIPs are successive uploads of the same RECATO export.
+          # Use the latest archive to avoid duplicate/obsolete versions.
+          archive = root / "RECATO copia 5.zip"
+          if not archive.exists():
+              candidates = sorted(root.glob("RECATO*.zip"))
+              if candidates:
+                  archive = candidates[-1]
+          if archive.exists():
+              with ZipFile(archive) as z:
+                  for item in z.infolist():
+                      p = Path(item.filename)
+                      if item.is_dir() or "__MACOSX" in p.parts or p.suffix.lower() not in image_exts:
+                          continue
+                      try:
+                          raw = z.read(item)
+                          im = Image.open(io.BytesIO(raw))
+                          im = ImageOps.exif_transpose(im)
+                          if im.mode not in ("RGB", "RGBA"):
+                              im = im.convert("RGB")
+                          name = f"{p.stem.replace(' ', '-')}.webp"
+                          target = out / name
+                          im.save(target, "WEBP", quality=88, method=6)
+                          files.append(name)
+                      except Exception as e:
+                          print(f"Skipped {item.filename}: {e}")
 
           files = sorted(set(files))
           (out / "manifest.json").write_text(json.dumps(files, ensure_ascii=False, indent=2), encoding="utf-8")
-          print(f"Prepared {len(files)} images")
+          print(f"Prepared {len(files)} RECATO images from {archive.name if archive.exists() else 'no archive'}")
           PY
       - name: Commit optimized gallery
         run: |
@@ -68,8 +73,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/recato
           if git diff --cached --quiet; then
-            echo "No gallery changes to commit."
+            echo "No gallery changes."
           else
-            git commit -m "Prepare optimized RECATO gallery"
+            git commit -m "Prepare RECATO gallery images"
             git push
           fi
