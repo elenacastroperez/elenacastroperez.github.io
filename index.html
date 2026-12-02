@@ -21,13 +21,13 @@
 
     <header class="topbar">
       <nav class="topbar-left" aria-label="Main navigation">
-        <button class="text-link" data-open="work">PortfolioProjects</button>
+        <button class="text-link" data-open="work" onclick="showPanel(&quot;work&quot;)">PortfolioProjects</button>
         <a class="text-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
         <a class="text-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
         <a class="text-link" href="mailto:elenacastroperez333@gmail.com">Email</a>
       </nav>
       <a class="brand" href="#home">ELENA CASTRO PÉREZ</a>
-      <button class="text-link topbar-info" data-open="information">Information</button>
+      <button class="text-link topbar-info" data-open="information" onclick="showPanel(&quot;information&quot;)">Information</button>
     </header>
 
     <section class="intro">
@@ -37,8 +37,8 @@
     </section>
 
     <nav class="hero-menu" aria-label="Sections">
-      <button data-open="work">Work</button>
-      <button data-open="information">About</button>
+      <button data-open="work" onclick="showPanel(&quot;work&quot;)">Work</button>
+      <button data-open="information" onclick="showPanel(&quot;information&quot;)">About</button>
       <a href="mailto:elenacastroperez333@gmail.com">Contact</a>
     </nav>
   </main>
@@ -87,6 +87,20 @@
     </div>
   </section>
 
-  <script src="script.js?v=recato-20261202-2"></script>
+
+  <script>
+    function showPanel(name) {
+      const work = document.getElementById("work");
+      const info = document.getElementById("information");
+      const detail = document.getElementById("projectDetail");
+      if (!work || !info || !detail) return;
+      work.hidden = name !== "work";
+      info.hidden = name !== "information";
+      detail.hidden = true;
+      document.body.classList.add("panel-open");
+      window.scrollTo(0, 0);
+    }
+  </script>
+  <script src="script.js?v=recato-20261202-3"></script>
 </body>
 </html>
