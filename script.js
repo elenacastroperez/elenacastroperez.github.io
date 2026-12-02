@@ -123,26 +123,109 @@ function addCargoImage(container, item, alt, extraClass = "") {
 function renderRecato(content) {
   content.classList.add("recato-detail");
 
-  const heading = document.createElement("div");
-  heading.className = "recato-heading";
-  heading.innerHTML = '<p class="recato-close-label">RECATO — COLLECTION SS25</p><h1>RECATO SS25</h1>';
-  content.appendChild(heading);
+  const title = document.createElement("h1");
+  title.className = "recato-title";
+  title.textContent = "RECATO SS25";
+  content.appendChild(title);
 
   const heroRow = document.createElement("div");
   heroRow.className = "recato-hero-row";
   const hero = document.createElement("div");
   hero.className = "recato-hero";
-  addCargoImage(hero, { hash: "V3106919513763520592110651130536", name: "recatomodelos.png" }, "RECATO SS25");
+  addCargoImage(hero, { hash: "V3106919513763520592110651130536", name: "recatomodelos.png" }, "RECATO SS25 — five looks");
   heroRow.appendChild(hero);
   content.appendChild(heroRow);
 
-  const gallery = document.createElement("div");
-  gallery.className = "recato-gallery";
+  const columns = [
+    [{ hash: "H3106921412044166241265769726632", name: "dfgh.png" }],
+    [
+      { hash: "S3106922860703871837824277234344", name: "look-02.png" },
+      { hash: "P3106922933918999066377487598248", name: "look-03.png" },
+      { hash: "C3106922996453461476252867576488", name: "look-04.png" },
+      { hash: "S3106923235043649325612208177832", name: "look-05.png" },
+      { hash: "I3106923115176706334647541777064", name: "look-06.png" },
+      { hash: "D3106923359061109733161523692200", name: "look-07.png" }
+    ],
+    [
+      { hash: "K3106921990091338535028279165608", name: "look-08.png" },
+      { hash: "T3106922290478119031314617680552", name: "look-09.png" },
+      { hash: "P3106922128146771182670563459752", name: "look-10.png" },
+      { hash: "Z3106922546795627935508837384872", name: "look-11.png" },
+      { hash: "L3106922415381023154401991672488", name: "look-12.png" }
+    ],
+    [
+      { hash: "M3106923615304831661060905190056", name: "look-13.png" },
+      { hash: "P3106923824177314807674158138024", name: "look-14.png" },
+      { hash: "Z3106923526004143600232965817000", name: "look-15.png" },
+      { hash: "C3106923914400340072187575091880", name: "look-16.png" },
+      { hash: "G3106923992725215409158331253416", name: "look-17.png" },
+      { hash: "F3106924106025117509882397278888", name: "look-18.png" }
+    ]
+  ];
+
+  const galleryRow = document.createElement("div");
+  galleryRow.className = "recato-columns";
+  columns.forEach((items) => {
+    const column = document.createElement("div");
+    column.className = "recato-column";
+    const slideshow = document.createElement("div");
+    slideshow.className = "recato-slideshow";
+    items.forEach((item, index) => {
+      const slide = document.createElement("div");
+      slide.className = "recato-slide";
+      addCargoImage(slide, item, "RECATO collection image");
+      if (index > 0) slide.hidden = true;
+      slideshow.appendChild(slide);
+    });
+    if (items.length > 1) {
+      let active = 0;
+      const advance = () => {
+        const slides = [...slideshow.children];
+        slides[active].hidden = true;
+        active = (active + 1) % slides.length;
+        slides[active].hidden = false;
+      };
+      slideshow.dataset.autoplay = "true";
+      slideshow._recatoAdvance = advance;
+    }
+    column.appendChild(slideshow);
+    galleryRow.appendChild(column);
+  });
+  content.appendChild(galleryRow);
+
+  const stories = document.createElement("div");
+  stories.className = "recato-stories";
+  stories.innerHTML = `
+    <div class="recato-story"><strong>DROP 1. “LA DISCRETA”</strong><br><br>Te gustaba porque no llamaba la atención.<br>Pero de repente, todos estaban preguntando por ella.<br>Y tú ahí, pensando que la elegiste por “tranquila”, cuando en realidad…ella te eligió para hacer escándalo en silencio.<br><br>Next.</div>
+    <div class="recato-story"><strong>DROP 2. “LA INOCENTE”</strong><br><br>Parecía un error.<br>Un accidente psicodélico en tonos pastel.<br>Dulce, soñadora, muy “yo nunca haría eso”.<br>Pero terminó dejándote en visto con tu hoodie puesta.<br>Inocente, claro.<br><br>Next.</div>
+    <div class="recato-story"><strong>DROP 3. “LA TÍMIDA”</strong><br><br>La viste y pensaste: “necesita que la cuiden”.<br>Error.<br>Ella solo necesitaba espacio para observar, medir y atacar con precisión.<br>Porque la más callada no siempre es la más inocente.<br>Y tú caíste... sin que ella dijera una sola palabra.<br><br>Next.</div>`;
+  content.appendChild(stories);
+
+  const finalGrid = document.createElement("div");
+  finalGrid.className = "recato-final-grid";
   [
-    { hash: "P3104340059422833601234306810536", name: "recato-detail-01.png" },
-    { hash: "W3104339619910709301030530007720", name: "recato-detail-02.png" }
-  ].forEach((item, index) => addCargoImage(gallery, item, `RECATO SS25 — image ${index + 1}`));
-  content.appendChild(gallery);
+    "P3106931319015644979570141512360",
+    "X3106931373230625812202513711784",
+    "T3106931614569378528544577503912",
+    "Q3106931885588942459485309846184",
+    "N3106932584923457037888121160360",
+    "T3106932482580920916947528794792",
+    "G3106932011137482625152518144680",
+    "F3106932071126294352855979999912"
+  ].forEach((hash, index) => {
+    const item = document.createElement("div");
+    addCargoImage(item, { hash, name: `recato-final-${index + 1}.png` }, "RECATO campaign image");
+    finalGrid.appendChild(item);
+  });
+  content.appendChild(finalGrid);
+
+  const instagram = document.createElement("a");
+  instagram.className = "recato-instagram";
+  instagram.href = "https://www.instagram.com/recatobrand/";
+  instagram.target = "_blank";
+  instagram.rel = "noopener";
+  instagram.textContent = "INSTAGRAM";
+  content.appendChild(instagram);
 }
 function renderProject() {
   const project = projects[activeProject];
