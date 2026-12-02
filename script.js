@@ -71,7 +71,7 @@ function makeCard(project, index) {
     const img = document.createElement("img");
     img.src = cargoImage("V3106919513763520592110651130536", "recatomodelos.png");
     img.alt = "RECATO SS25 collection";
-    img.loading = extraClass === "recato-final-image" ? "eager" : "lazy";
+    img.loading = "lazy";
     media.appendChild(img);
   } else {
     const placeholder = document.createElement("span");
@@ -116,7 +116,7 @@ function addCargoImage(container, item, alt, extraClass = "") {
   const img = document.createElement("img");
   img.src = cargoImage(item.hash, item.name);
   img.alt = alt;
-  img.loading = "lazy";
+  img.loading = extraClass === "recato-final-image" ? "eager" : "lazy";
   if (extraClass) img.className = extraClass;
   container.appendChild(img);
 }
