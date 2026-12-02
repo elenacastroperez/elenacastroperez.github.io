@@ -1,7 +1,46 @@
+const cargoImage = (hash, name) => `https://freight.cargo.site/w/1800/i/${hash}/${name}`;
+
+const recatoColumns = [
+  [{ hash: "H3106921412044166241265769726632", name: "dfgh.png" }],
+  [
+    { hash: "S3106922860703871837824277234344", name: "MN.png" },
+    { hash: "P3106922933918999066377487598248", name: "SDFGH.png" },
+    { hash: "C3106922996453461476252867576488", name: "SDFG.png" },
+    { hash: "S3106923235043649325612208177832", name: "J-NM.png" },
+    { hash: "I3106923115176706334647541777064", name: "M-.png" },
+    { hash: "D3106923359061109733161523692200", name: "BJM.png" }
+  ],
+  [
+    { hash: "K3106921990091338535028279165608", name: "VGBNV.png" },
+    { hash: "T3106922290478119031314617680552", name: "CVB.png" },
+    { hash: "P3106922128146771182670563459752", name: "JNM.png" },
+    { hash: "Z3106922546795627935508837384872", name: "MN_.png" },
+    { hash: "L3106922415381023154401991672488", name: "HNMN_.png" }
+  ],
+  [
+    { hash: "M3106923615304831661060905190056", name: "vb.png" },
+    { hash: "P3106923824177314807674158138024", name: "jmnm.png" },
+    { hash: "Z3106923526004143600232965817000", name: "cvbn.png" },
+    { hash: "C3106923914400340072187575091880", name: "gjh.png" },
+    { hash: "G3106923992725215409158331253416", name: "gbn.png" },
+    { hash: "F3106924106025117509882397278888", name: "cgh.png" }
+  ]
+];
+const recatoFinalImages = [
+  { hash: "P3106931319015644979570141512360", name: "bhnm.png" },
+  { hash: "X3106931373230625812202513711784", name: "as.png" },
+  { hash: "T3106931614569378528544577503912", name: "ksaa.png" },
+  { hash: "Q3106931885588942459485309846184", name: "hjv.png" },
+  { hash: "G3106932011137482625152518144680", name: "fhgngvnm.png" },
+  { hash: "F3106932071126294352855979999912", name: "fhgnf.png" },
+  { hash: "T3106932482580920916947528794792", name: "idkazz.png" },
+  { hash: "N3106932584923457037888121160360", name: "hgfnbv.png" }
+];
+
 const projects = [
   { title: "REVIRAL | SS26", short: "REVIRAL", category: "BERSHKA", description: "Collaborative project with Bershka exploring emerging trends through digital fashion design and artificial intelligence, translating research and creative direction into a fully digital collection and campaign." },
   { title: "EFÍMERO", short: "EFÍMERO", category: "DIGITAL FASHION", description: "Collection articulated in the form of an autor spot, combining elements of fantasy and product." },
-  { title: "RECATO | SS25", short: "RECATO", category: "INDEPENDENT BRAND", description: "This brand was born from the intention of giving voice to my creative concerns. My goal is to transform a personal project into a tangible, coherent, and manageable proposition, maintaining its conceptual and emotional weight, but adapting it to a language more accessible to the public. For now, it functions as a hobby project, but it remains a fundamental space where we explore ideas, experiment, and shape our shared vision.", images: [] },
+  { title: "RECATO | SS25", short: "RECATO", category: "INDEPENDENT BRAND", description: "This brand was born from the intention of giving voice to my creative concerns. My goal is to transform a personal project into a tangible, coherent, and manageable proposition, maintaining its conceptual and emotional weight, but adapting it to a language more accessible to the public. For now, it functions as a hobby project, but it remains a fundamental space where we explore ideas, experiment, and shape our shared vision." },
   { title: "BSK ACCESORIES", short: "BSK ACCESORIES", category: "BERSHKA", description: "SwagSS26 Capsule Collection of Accessories for Bershka in Blender." },
   { title: "EMERGE | 26", short: "EMERGE", category: "DIGITAL FASHION", description: "Organic growth, artistic emotion and generative processes applied to digital fashion design." },
   { title: "AVANCCINO", short: "AVANCCINO", category: "PERSONAL PROJECT", description: "Personal project inspired by the painters Picasso and Velázquez, two very different painters in terms of era and style, but who share a great enigma." },
@@ -26,13 +65,12 @@ function makeCard(project, index) {
   card.className = "project-card";
   card.type = "button";
   card.setAttribute("aria-label", `Open ${project.title}`);
-
   const media = document.createElement("span");
   media.className = "project-image";
-  if (project.images && project.images.length) {
+  if (project.short === "RECATO") {
     const img = document.createElement("img");
-    img.src = project.images[0];
-    img.alt = `${project.short} — project preview`;
+    img.src = cargoImage("V3106919513763520592110651130536", "recatomodelos.png");
+    img.alt = "RECATO SS25 collection";
     img.loading = "lazy";
     media.appendChild(img);
   } else {
@@ -41,7 +79,6 @@ function makeCard(project, index) {
     placeholder.innerHTML = `<span class="placeholder-index">${String(index + 1).padStart(2, "0")}</span><span class="placeholder-label">IMAGE TO BE ADDED</span>`;
     media.appendChild(placeholder);
   }
-
   const title = document.createElement("span");
   title.className = "project-title";
   title.textContent = project.short;
@@ -49,7 +86,6 @@ function makeCard(project, index) {
   card.addEventListener("click", () => openProject(index));
   return card;
 }
-
 function refreshGrid() {
   grid.replaceChildren();
   projects.forEach((project, index) => grid.appendChild(makeCard(project, index)));
@@ -76,14 +112,79 @@ function openProject(index) {
   renderProject();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
+function addCargoImage(container, item, alt, extraClass = "") {
+  const img = document.createElement("img");
+  img.src = cargoImage(item.hash, item.name);
+  img.alt = alt;
+  img.loading = "lazy";
+  if (extraClass) img.className = extraClass;
+  container.appendChild(img);
+}
+function renderRecato(content) {
+  content.classList.add("recato-detail");
+  const closeTitle = document.createElement("div");
+  closeTitle.className = "recato-heading";
+  closeTitle.innerHTML = '<p class="recato-close-label">RECATO — COLLECTION SS25</p><h1>RECATO SS25</h1>';
+  content.appendChild(closeTitle);
+
+  const hero = document.createElement("div");
+  hero.className = "recato-hero";
+  addCargoImage(hero, { hash: "V3106919513763520592110651130536", name: "recatomodelos.png" }, "RECATO SS25 — campaign image");
+  content.appendChild(hero);
+
+  const columns = document.createElement("div");
+  columns.className = "recato-columns";
+  recatoColumns.forEach((items, colIndex) => {
+    const col = document.createElement("div");
+    col.className = "recato-image-column";
+    items.forEach((item, imageIndex) => addCargoImage(col, item, `RECATO collection — image ${colIndex + 1}.${imageIndex + 1}`));
+    columns.appendChild(col);
+  });
+  content.appendChild(columns);
+
+  const stories = document.createElement("div");
+  stories.className = "recato-stories";
+  const storyData = [
+    ["DROP 1. “LA DISCRETA”", "Te gustaba porque no llamaba la atención.<br>Pero de repente, todos estaban preguntando por ella.<br>Y tú ahí, pensando que la elegiste por “tranquila”, cuando en realidad…ella te eligió para hacer escándalo en silencio."],
+    ["DROP 2. “LA INOCENTE”", "Parecía un error.<br>Un accidente psicodélico en tonos pastel.<br>Dulce, soñadora, muy “yo nunca haría eso”.<br>Pero terminó dejándote en visto con tu hoodie puesta.<br>Inocente, claro."],
+    ["DROP 3. “LA TÍMIDA”", "La viste y pensaste: “necesita que la cuiden”.<br>Error.<br>Ella solo necesitaba espacio para observar, medir y atacar con precisión.<br>Porque la más callada no siempre es la más inocente.<br>Y tú caíste... sin que ella dijera una sola palabra."]
+  ];
+  storyData.forEach(([title, copy]) => {
+    const story = document.createElement("div");
+    story.className = "recato-story";
+    const h = document.createElement("h2");
+    h.textContent = title;
+    const p = document.createElement("p");
+    p.innerHTML = copy;
+    story.append(h, p);
+    stories.appendChild(story);
+  });
+  content.appendChild(stories);
+
+  const finalGrid = document.createElement("div");
+  finalGrid.className = "recato-final-grid";
+  recatoFinalImages.forEach((item, index) => addCargoImage(finalGrid, item, `RECATO final collection image ${index + 1}`));
+  content.appendChild(finalGrid);
+
+  const instagram = document.createElement("a");
+  instagram.className = "recato-instagram";
+  instagram.href = "https://www.instagram.com/recatobrand/";
+  instagram.target = "_blank";
+  instagram.rel = "noreferrer";
+  instagram.textContent = "INSTAGRAM ↗";
+  content.appendChild(instagram);
+}
 function renderProject() {
   const project = projects[activeProject];
   document.getElementById("detailCounter").textContent =
     `${String(activeProject + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
-
   const content = document.getElementById("detailContent");
   content.replaceChildren();
-
+  content.classList.remove("recato-detail");
+  if (project.short === "RECATO") {
+    renderRecato(content);
+    return;
+  }
   const category = document.createElement("p");
   category.className = "detail-category";
   category.textContent = project.category;
@@ -94,25 +195,12 @@ function renderProject() {
   description.textContent = project.description;
   const gallery = document.createElement("div");
   gallery.className = "detail-gallery";
-
-  if (project.images && project.images.length) {
-    project.images.forEach((src, index) => {
-      const img = document.createElement("img");
-      img.src = src;
-      img.alt = `${project.short} — image ${index + 1}`;
-      img.loading = index < 2 ? "eager" : "lazy";
-      if (index === 0) img.className = "detail-image-large";
-      gallery.appendChild(img);
-    });
-  } else {
-    ["PROJECT IMAGE", "PROJECT IMAGE", "PROJECT IMAGE"].forEach((label, index) => {
-      const placeholder = document.createElement("div");
-      placeholder.className = index === 0 ? "detail-placeholder detail-placeholder-large" : "detail-placeholder";
-      placeholder.textContent = label;
-      gallery.appendChild(placeholder);
-    });
-  }
-
+  ["PROJECT IMAGE", "PROJECT IMAGE", "PROJECT IMAGE"].forEach((label, index) => {
+    const placeholder = document.createElement("div");
+    placeholder.className = index === 0 ? "detail-placeholder detail-placeholder-large" : "detail-placeholder";
+    placeholder.textContent = label;
+    gallery.appendChild(placeholder);
+  });
   content.append(category, heading, description, gallery);
 }
 document.querySelectorAll("[data-open]").forEach(button =>
@@ -133,24 +221,9 @@ document.addEventListener("keydown", event => {
   if (!detailPanel.hidden && event.key === "ArrowRight") document.getElementById("nextProject").click();
   if (!detailPanel.hidden && event.key === "ArrowLeft") document.getElementById("previousProject").click();
 });
-
 const heroVideo = document.getElementById("heroVideo");
 if (heroVideo) {
   heroVideo.addEventListener("error", () => heroVideo.classList.add("video-unavailable"));
   const playAttempt = heroVideo.play();
   if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {});
 }
-
-// Load the gallery prepared from the RECATO ZIP files in the repository.
-fetch("assets/recato/manifest.json")
-  .then(response => {
-    if (!response.ok) throw new Error("RECATO gallery manifest not found");
-    return response.json();
-  })
-  .then(files => {
-    const recato = projects.find(project => project.short === "RECATO");
-    if (!recato || !Array.isArray(files)) return;
-    recato.images = files.map(file => `assets/recato/${file}`);
-    refreshGrid();
-  })
-  .catch(error => console.warn("RECATO gallery is not ready yet:", error));
