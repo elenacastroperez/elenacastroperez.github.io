@@ -26,19 +26,35 @@ function makeCard(project, index) {
   card.className = "project-card";
   card.type = "button";
   card.setAttribute("aria-label", `Open ${project.title}`);
-  card.innerHTML = `
-    <span class="project-image">
-      <span class="image-placeholder">
-        <span class="placeholder-index">${String(index + 1).padStart(2, "0")}</span>
-        <span class="placeholder-label">IMAGE TO BE ADDED</span>
-      </span>
-    </span>
-    <span class="project-title">${project.short}</span>`;
+
+  const media = document.createElement("span");
+  media.className = "project-image";
+  if (project.images && project.images.length) {
+    const img = document.createElement("img");
+    img.src = project.images[0];
+    img.alt = `${project.short} — project preview`;
+    img.loading = "lazy";
+    media.appendChild(img);
+  } else {
+    const placeholder = document.createElement("span");
+    placeholder.className = "image-placeholder";
+    placeholder.innerHTML = `<span class="placeholder-index">${String(index + 1).padStart(2, "0")}</span><span class="placeholder-label">IMAGE TO BE ADDED</span>`;
+    media.appendChild(placeholder);
+  }
+
+  const title = document.createElement("span");
+  title.className = "project-title";
+  title.textContent = project.short;
+  card.append(media, title);
   card.addEventListener("click", () => openProject(index));
   return card;
 }
 
-projects.forEach((project, index) => grid.appendChild(makeCard(project, index)));
+function refreshGrid() {
+  grid.replaceChildren();
+  projects.forEach((project, index) => grid.appendChild(makeCard(project, index)));
+}
+refreshGrid();
 
 function closePanels() {
   workPanel.hidden = true;
@@ -64,15 +80,40 @@ function renderProject() {
   const project = projects[activeProject];
   document.getElementById("detailCounter").textContent =
     `${String(activeProject + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
-  document.getElementById("detailContent").innerHTML = `
-    <p class="detail-category">${project.category}</p>
-    <h1>${project.title}</h1>
-    <p class="detail-description">${project.description}</p>
-    <div class="detail-gallery">
-      <div class="detail-placeholder detail-placeholder-large"><span>PROJECT IMAGE</span></div>
-      <div class="detail-placeholder"><span>PROJECT IMAGE</span></div>
-      <div class="detail-placeholder"><span>PROJECT IMAGE</span></div>
-    </div>`;
+
+  const content = document.getElementById("detailContent");
+  content.replaceChildren();
+
+  const category = document.createElement("p");
+  category.className = "detail-category";
+  category.textContent = project.category;
+  const heading = document.createElement("h1");
+  heading.textContent = project.title;
+  const description = document.createElement("p");
+  description.className = "detail-description";
+  description.textContent = project.description;
+  const gallery = document.createElement("div");
+  gallery.className = "detail-gallery";
+
+  if (project.images && project.images.length) {
+    project.images.forEach((src, index) => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = `${project.short} — image ${index + 1}`;
+      img.loading = index < 2 ? "eager" : "lazy";
+      if (index === 0) img.className = "detail-image-large";
+      gallery.appendChild(img);
+    });
+  } else {
+    ["PROJECT IMAGE", "PROJECT IMAGE", "PROJECT IMAGE"].forEach((label, index) => {
+      const placeholder = document.createElement("div");
+      placeholder.className = index === 0 ? "detail-placeholder detail-placeholder-large" : "detail-placeholder";
+      placeholder.textContent = label;
+      gallery.appendChild(placeholder);
+    });
+  }
+
+  content.append(category, heading, description, gallery);
 }
 document.querySelectorAll("[data-open]").forEach(button =>
   button.addEventListener("click", () => openPanel(button.dataset.open))
@@ -93,11 +134,23 @@ document.addEventListener("keydown", event => {
   if (!detailPanel.hidden && event.key === "ArrowLeft") document.getElementById("previousProject").click();
 });
 
-// If the optional hero video is not uploaded yet, the editorial background remains visible.
 const heroVideo = document.getElementById("heroVideo");
 if (heroVideo) {
   heroVideo.addEventListener("error", () => heroVideo.classList.add("video-unavailable"));
   const playAttempt = heroVideo.play();
   if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(() => {});
 }
-\n\n// RECATO gallery assets are generated from the ZIP archives stored in the repository.\nfetch("assets/recato/manifest.json").then(r => { if (!r.ok) throw new Error("RECATO manifest not ready"); return r.json(); }).then(files => {\n  const recato = projects.find(p => p.short === "RECATO");\n  if (recato) { recato.images = files.map(file => `assets/recato/${file}`); grid.replaceChildren(); projects.forEach((project, index) => grid.appendChild(makeCard(project, index))); }\n}).catch(() => {});\n\n// Trigger RECATO ZIP image optimization.\n
+
+// Load the gallery prepared from the RECATO ZIP files in the repository.
+fetch("assets/recato/manifest.json")
+  .then(response => {
+    if (!response.ok) throw new Error("RECATO gallery manifest not found");
+    return response.json();
+  })
+  .then(files => {
+    const recato = projects.find(project => project.short === "RECATO");
+    if (!recato || !Array.isArray(files)) return;
+    recato.images = files.map(file => `assets/recato/${file}`);
+    refreshGrid();
+  })
+  .catch(error => console.warn("RECATO gallery is not ready yet:", error));
