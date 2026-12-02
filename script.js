@@ -139,27 +139,27 @@ function renderRecato(content) {
   const columns = [
     [{ hash: "H3106921412044166241265769726632", name: "dfgh.png" }],
     [
-      { hash: "S3106922860703871837824277234344", name: "look-02.png" },
-      { hash: "P3106922933918999066377487598248", name: "look-03.png" },
-      { hash: "C3106922996453461476252867576488", name: "look-04.png" },
-      { hash: "S3106923235043649325612208177832", name: "look-05.png" },
-      { hash: "I3106923115176706334647541777064", name: "look-06.png" },
-      { hash: "D3106923359061109733161523692200", name: "look-07.png" }
+      { hash: "S3106922860703871837824277234344", name: "MN.png" },
+      { hash: "P3106922933918999066377487598248", name: "SDFGH.png" },
+      { hash: "C3106922996453461476252867576488", name: "SDFG.png" },
+      { hash: "S3106923235043649325612208177832", name: "J-NM.png" },
+      { hash: "I3106923115176706334647541777064", name: "M-.png" },
+      { hash: "D3106923359061109733161523692200", name: "BJM.png" }
     ],
     [
-      { hash: "K3106921990091338535028279165608", name: "look-08.png" },
-      { hash: "T3106922290478119031314617680552", name: "look-09.png" },
-      { hash: "P3106922128146771182670563459752", name: "look-10.png" },
-      { hash: "Z3106922546795627935508837384872", name: "look-11.png" },
-      { hash: "L3106922415381023154401991672488", name: "look-12.png" }
+      { hash: "K3106921990091338535028279165608", name: "VGBNV.png" },
+      { hash: "T3106922290478119031314617680552", name: "CVB.png" },
+      { hash: "P3106922128146771182670563459752", name: "JNM.png" },
+      { hash: "Z3106922546795627935508837384872", name: "MN_.png" },
+      { hash: "L3106922415381023154401991672488", name: "HNMN_.png" }
     ],
     [
-      { hash: "M3106923615304831661060905190056", name: "look-13.png" },
-      { hash: "P3106923824177314807674158138024", name: "look-14.png" },
-      { hash: "Z3106923526004143600232965817000", name: "look-15.png" },
-      { hash: "C3106923914400340072187575091880", name: "look-16.png" },
-      { hash: "G3106923992725215409158331253416", name: "look-17.png" },
-      { hash: "F3106924106025117509882397278888", name: "look-18.png" }
+      { hash: "M3106923615304831661060905190056", name: "vb.png" },
+      { hash: "P3106923824177314807674158138024", name: "jmnm.png" },
+      { hash: "Z3106923526004143600232965817000", name: "cvbn.png" },
+      { hash: "C3106923914400340072187575091880", name: "gjh.png" },
+      { hash: "G3106923992725215409158331253416", name: "gbn.png" },
+      { hash: "F3106924106025117509882397278888", name: "cgh.png" }
     ]
   ];
 
@@ -224,7 +224,7 @@ function renderRecato(content) {
     "F3106932071126294352855979999912"
   ].forEach((hash, index) => {
     const item = document.createElement("div");
-    addCargoImage(item, { hash, name: `recato-final-${index + 1}.png` }, "RECATO campaign image");
+    addCargoImage(item, { hash, name: recatoFinalImages[index].name }, "RECATO campaign image");
     finalGrid.appendChild(item);
   });
   content.appendChild(finalGrid);
