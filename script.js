@@ -122,57 +122,27 @@ function addCargoImage(container, item, alt, extraClass = "") {
 }
 function renderRecato(content) {
   content.classList.add("recato-detail");
-  const closeTitle = document.createElement("div");
-  closeTitle.className = "recato-heading";
-  closeTitle.innerHTML = '<p class="recato-close-label">RECATO — COLLECTION SS25</p><h1>RECATO SS25</h1>';
-  content.appendChild(closeTitle);
 
+  const heading = document.createElement("div");
+  heading.className = "recato-heading";
+  heading.innerHTML = '<p class="recato-close-label">RECATO — COLLECTION SS25</p><h1>RECATO SS25</h1>';
+  content.appendChild(heading);
+
+  const heroRow = document.createElement("div");
+  heroRow.className = "recato-hero-row";
   const hero = document.createElement("div");
   hero.className = "recato-hero";
-  addCargoImage(hero, { hash: "V3106919513763520592110651130536", name: "recatomodelos.png" }, "RECATO SS25 — campaign image");
-  content.appendChild(hero);
+  addCargoImage(hero, { hash: "V3106919513763520592110651130536", name: "recatomodelos.png" }, "RECATO SS25");
+  heroRow.appendChild(hero);
+  content.appendChild(heroRow);
 
-  const columns = document.createElement("div");
-  columns.className = "recato-columns";
-  recatoColumns.forEach((items, colIndex) => {
-    const col = document.createElement("div");
-    col.className = "recato-image-column";
-    items.forEach((item, imageIndex) => addCargoImage(col, item, `RECATO collection — image ${colIndex + 1}.${imageIndex + 1}`));
-    columns.appendChild(col);
-  });
-  content.appendChild(columns);
-
-  const stories = document.createElement("div");
-  stories.className = "recato-stories";
-  const storyData = [
-    ["DROP 1. “LA DISCRETA”", "Te gustaba porque no llamaba la atención.<br>Pero de repente, todos estaban preguntando por ella.<br>Y tú ahí, pensando que la elegiste por “tranquila”, cuando en realidad…ella te eligió para hacer escándalo en silencio."],
-    ["DROP 2. “LA INOCENTE”", "Parecía un error.<br>Un accidente psicodélico en tonos pastel.<br>Dulce, soñadora, muy “yo nunca haría eso”.<br>Pero terminó dejándote en visto con tu hoodie puesta.<br>Inocente, claro."],
-    ["DROP 3. “LA TÍMIDA”", "La viste y pensaste: “necesita que la cuiden”.<br>Error.<br>Ella solo necesitaba espacio para observar, medir y atacar con precisión.<br>Porque la más callada no siempre es la más inocente.<br>Y tú caíste... sin que ella dijera una sola palabra."]
-  ];
-  storyData.forEach(([title, copy]) => {
-    const story = document.createElement("div");
-    story.className = "recato-story";
-    const h = document.createElement("h2");
-    h.textContent = title;
-    const p = document.createElement("p");
-    p.innerHTML = copy;
-    story.append(h, p);
-    stories.appendChild(story);
-  });
-  content.appendChild(stories);
-
-  const finalGrid = document.createElement("div");
-  finalGrid.className = "recato-final-grid";
-  recatoFinalImages.forEach((item, index) => addCargoImage(finalGrid, item, `RECATO final collection image ${index + 1}`));
-  content.appendChild(finalGrid);
-
-  const instagram = document.createElement("a");
-  instagram.className = "recato-instagram";
-  instagram.href = "https://www.instagram.com/recatobrand/";
-  instagram.target = "_blank";
-  instagram.rel = "noreferrer";
-  instagram.textContent = "INSTAGRAM ↗";
-  content.appendChild(instagram);
+  const gallery = document.createElement("div");
+  gallery.className = "recato-gallery";
+  [
+    { hash: "P3104340059422833601234306810536", name: "recato-detail-01.png" },
+    { hash: "W3104339619910709301030530007720", name: "recato-detail-02.png" }
+  ].forEach((item, index) => addCargoImage(gallery, item, `RECATO SS25 — image ${index + 1}`));
+  content.appendChild(gallery);
 }
 function renderProject() {
   const project = projects[activeProject];
