@@ -116,7 +116,7 @@ function addCargoImage(container, item, alt, extraClass = "") {
   const img = document.createElement("img");
   img.src = cargoImage(item.hash, item.name);
   img.alt = alt;
-  img.loading = extraClass === "recato-final-image" ? "eager" : "lazy";
+  img.loading = "lazy";
   if (extraClass) img.className = extraClass;
   container.appendChild(img);
 }
@@ -224,7 +224,7 @@ function renderRecato(content) {
     "F3106932071126294352855979999912"
   ].forEach((hash, index) => {
     const item = document.createElement("div");
-    addCargoImage(item, { hash, name: recatoFinalImages[index].name }, "RECATO campaign image", "recato-final-image");
+    addCargoImage(item, { hash, name: recatoFinalImages[index].name }, "RECATO campaign image");
     finalGrid.appendChild(item);
   });
   content.appendChild(finalGrid);
