@@ -139,3 +139,15 @@ a { text-decoration: none; }
   .recato-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .recato-heading h1 { font-size: clamp(38px, 10vw, 54px); }
 }
+
+/* RECATO — match the original Cargo page structure */
+.recato-detail{max-width:100%;width:100%;margin:0 auto 60px;color:#99bb13}
+.recato-heading{padding:1.1rem 2vw 1.5rem}
+.recato-close-label{color:#99bb13;font-size:11px;letter-spacing:.02em;margin:0 0 1.5rem}
+.recato-heading h1{color:rgba(186,225,59,.9);font-size:clamp(42px,5.2vw,76px);line-height:1;font-weight:700;letter-spacing:-.055em;margin:0}
+.recato-hero-row{display:grid;grid-template-columns:1fr minmax(0,1fr) 1fr;gap:1rem;margin:0 1vw 2rem}
+.recato-hero{grid-column:2;width:100%;margin:0}
+.recato-hero img{display:block;width:100%;height:auto;object-fit:contain}
+.recato-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;width:min(66.666%,960px);margin:0 auto 4rem}
+.recato-gallery img{display:block;width:100%;height:auto;object-fit:contain}
+@media(max-width:760px){.recato-heading{padding:1rem 0 1.25rem}.recato-heading h1{font-size:clamp(38px,10vw,54px)}.recato-hero-row{grid-template-columns:1fr;margin:0 0 1.5rem}.recato-hero{grid-column:1;width:100%}.recato-gallery{width:100%}}
