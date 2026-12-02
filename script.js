@@ -71,7 +71,7 @@ function makeCard(project, index) {
     const img = document.createElement("img");
     img.src = cargoImage("V3106919513763520592110651130536", "recatomodelos.png");
     img.alt = "RECATO SS25 collection";
-    img.loading = "lazy";
+    img.loading = extraClass === "recato-final-image" ? "eager" : "lazy";
     media.appendChild(img);
   } else {
     const placeholder = document.createElement("span");
@@ -224,7 +224,7 @@ function renderRecato(content) {
     "F3106932071126294352855979999912"
   ].forEach((hash, index) => {
     const item = document.createElement("div");
-    addCargoImage(item, { hash, name: recatoFinalImages[index].name }, "RECATO campaign image");
+    addCargoImage(item, { hash, name: recatoFinalImages[index].name }, "RECATO campaign image", "recato-final-image");
     finalGrid.appendChild(item);
   });
   content.appendChild(finalGrid);
