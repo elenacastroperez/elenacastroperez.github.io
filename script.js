@@ -192,6 +192,16 @@ function renderRecato(content) {
     galleryRow.appendChild(column);
   });
   content.appendChild(galleryRow);
+  galleryRow.querySelectorAll(".recato-slideshow").forEach((slideshow) => {
+    if (slideshow.children.length > 1) {
+      window.setInterval(() => {
+        const slides = [...slideshow.children];
+        const current = slides.findIndex((slide) => !slide.hidden);
+        slides[current < 0 ? 0 : current].hidden = true;
+        slides[(current + 1) % slides.length].hidden = false;
+      }, 3200);
+    }
+  });
 
   const stories = document.createElement("div");
   stories.className = "recato-stories";
