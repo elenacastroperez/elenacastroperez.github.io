@@ -151,3 +151,28 @@ a { text-decoration: none; }
 .recato-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;width:min(66.666%,960px);margin:0 auto 4rem}
 .recato-gallery img{display:block;width:100%;height:auto;object-fit:contain}
 @media(max-width:760px){.recato-heading{padding:1rem 0 1.25rem}.recato-heading h1{font-size:clamp(38px,10vw,54px)}.recato-hero-row{grid-template-columns:1fr;margin:0 0 1.5rem}.recato-hero{grid-column:1;width:100%}.recato-gallery{width:100%}}
+
+/* RECATO — match Cargo's original four-column editorial composition */
+.project-detail:has(.recato-detail) .detail-top { position:sticky; top:0; z-index:5; }
+.recato-detail { max-width:none; width:100%; margin:0 auto 60px; position:relative; color:rgb(153,187,19); }
+.recato-title { position:absolute; z-index:0; top:-36px; left:5vw; margin:0 !important; color:rgba(186,225,59,.9) !important; font-size:clamp(42px,4vw,70px) !important; line-height:1 !important; font-weight:700 !important; letter-spacing:-.05em !important; pointer-events:none; }
+.recato-hero-row { display:grid; grid-template-columns:1fr 1fr 1fr; width:100%; margin:80px auto 105px; }
+.recato-hero { grid-column:2; width:100%; }
+.recato-hero img { display:block; width:100%; height:auto; object-fit:contain; }
+.recato-columns { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; width:100%; align-items:start; }
+.recato-column { min-width:0; }
+.recato-slideshow { width:100%; }
+.recato-slide[hidden] { display:none !important; }
+.recato-slide img { display:block; width:100%; height:auto; object-fit:contain; }
+.recato-stories { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem; padding:5rem 5vw 4rem; color:rgb(153,187,19); }
+.recato-story { text-align:center; font-size:13px; line-height:1.55; }
+.recato-final-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; }
+.recato-final-grid img { display:block; width:100%; height:auto; }
+.recato-instagram { display:block; width:max-content; margin:4rem auto 1rem; color:rgb(153,187,19); font-size:13px; letter-spacing:.12em; }
+@media(max-width:760px) {
+ .recato-title { top:-22px; left:4vw; font-size:clamp(34px,9vw,50px) !important; }
+ .recato-hero-row { margin:65px auto 55px; }
+ .recato-columns { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+ .recato-stories { grid-template-columns:1fr; gap:2.5rem; padding:3rem 5vw; }
+ .recato-final-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
