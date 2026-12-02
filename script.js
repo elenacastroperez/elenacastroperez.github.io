@@ -1,4 +1,4 @@
-const cargoImage = (hash, name) => `https://freight.cargo.site/w/1800/i/${hash}/${name}`;
+const cargoImage = (hash) => `https://freight.cargo.site/w/1800/i/${hash}`;
 
 const recatoColumns = [
   [{ hash: "H3106921412044166241265769726632", name: "dfgh.png" }],
